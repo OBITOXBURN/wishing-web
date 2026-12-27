@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Create a New Year memory card with wishes, apologies, photos and videos.">
+<title>Before the Year Ends · 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--bg:#080b18;--gold:#f4d58a;--muted:#aeb6cc;--white:#fffaf0;--line:rgba(244,213,138,.2);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#27304d,#11172a 34%,var(--bg) 72%);color:var(--white);font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+.wrap{width:min(920px,92%);margin:auto}.hero{min-height:80svh;display:grid;place-content:center;text-align:center;padding:55px 0 40px}
+h1{font-size:clamp(44px,10vw,88px);line-height:1;font-weight:400;margin:0}.year{font-size:clamp(70px,17vw,140px);color:var(--gold);line-height:1}
+p,small,label,input,textarea,button,.note{font-family:Arial,sans-serif}
+.hero p,.sub{color:var(--muted);line-height:1.7;max-width:560px;margin:20px auto}a{color:var(--gold)}
+h2{text-align:center;font:400 clamp(28px,6vw,40px) Georgia,serif}section{padding:30px 0 60px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{border:1px solid var(--line);background:#141b30;border-radius:18px;padding:18px 14px;text-align:left;color:var(--white);cursor:pointer}
+.choice[aria-pressed=true]{border-color:var(--gold);background:#242a42}.choice span{font-size:25px}.choice strong{display:block;font:400 18px Georgia,serif;margin:10px 0 6px}.choice small{color:var(--muted)}
+.panel{background:#11172a;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin-top:22px}
+label{display:block;font-size:13px;color:var(--gold);margin:17px 0 8px}
+input,textarea{width:100%;border:1px solid #39425c;border-radius:12px;background:#090e1d;color:var(--white);padding:14px;font-size:16px}textarea{min-height:130px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--gold);border-radius:99px;padding:13px 20px;background:var(--gold);color:#171323;font-weight:bold;cursor:pointer}.btn.alt{background:none;color:var(--gold)}.btn:disabled{opacity:.5}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}
+.upload{position:relative;border:1px dashed #86734d;border-radius:14px;padding:18px;text-align:center;cursor:pointer}.upload input{position:absolute;left:0;width:1px;height:1px;opacity:0}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px auto;max-width:680px}.media>div{position:relative;min-width:0}.media img,.media video{width:100%;height:180px;object-fit:contain;background:#050811;border-radius:10px}
+.remove{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:#080b18dd;color:#fff;font-size:18px;cursor:pointer}
+.card{border:1px solid #d7b76f;border-radius:18px;background:radial-gradient(circle at 50% 0,#48506a,#171d34 48%,#090d1c);padding:36px 18px;text-align:center}
+.card h3{font:400 clamp(30px,7vw,48px) Georgia,serif;margin:16px 0}.msg{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:20px auto;max-width:650px}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--gold);color:#171323;padding:12px 18px;border-radius:30px;font:13px Arial}#toast:empty{display:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.upload:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+footer{text-align:center;padding:20px 0 45px;color:#8b95af;font:12px/1.8 Arial}
+@media(max-width:560px){.row{grid-template-columns:1fr}.media img,.media video{height:135px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* cute theme */
+:root{--bg:#1d1630;--gold:#ffc9d6;--muted:#d3c7e6;--line:#ffffff24}
+body{background:radial-gradient(circle at 50% 0,#4a3566,#1d1630 60%) fixed}
+p,small,label,input,textarea,button,.note,#toast,footer{font-family:Nunito,Arial,sans-serif}
+h1,h2,.year,.card h3{font-family:Caveat,cursive!important;font-weight:700!important}h2{font-size:38px!important}
+.choice,.panel{background:#ffffff10;border-color:var(--line)}.choice{text-align:center;border-radius:24px}.choice[aria-pressed=true]{background:#ffc9d630;border-color:var(--gold)}
+input,textarea{background:#140f24;border-color:#ffffff2e;border-radius:16px}
+.upload{border:2px dashed var(--gold);background:#ffc9d612;border-radius:20px;padding:26px 16px;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{border:1px solid var(--line);background:none;color:var(--white);border-radius:99px;padding:9px 15px;cursor:pointer}.pills button[aria-pressed=true]{background:var(--gold);color:#2b1c33}
+.media{gap:22px 14px;margin-top:24px;align-items:start}
+.media figure{position:relative;margin:0;min-width:0;background:#fffaf4;padding:8px 8px 6px;border-radius:5px;box-shadow:0 10px 22px #0006;rotate:-2deg}
+.media figure:nth-child(even){rotate:2deg}
+.media figure:before{content:"";position:absolute;width:56px;height:18px;top:-9px;left:calc(50% - 28px);background:#ffc9d6cc;rotate:-4deg;z-index:1}
+.media img,.media video{display:block;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.media figcaption{font:700 21px/1.2 Caveat,cursive;color:#4a3450;padding:7px 2px 2px;overflow-wrap:anywhere;min-height:32px}
+.media figure input{border:0;border-bottom:1px dashed #b89;border-radius:0;background:none;color:#4a3450;padding:8px 2px;text-align:center;font:700 19px Caveat,cursive}
+.tools{display:flex;justify-content:center;gap:6px;padding-top:4px}.tools button{border:0;background:#f2e4ee;color:#4a3450;border-radius:99px;min-width:36px;height:32px;cursor:pointer}
+.media.story{grid-template-columns:1fr;max-width:420px}.story img,.story video{aspect-ratio:auto;object-fit:contain}
+.card{border:6px double var(--ink);border-radius:28px;color:var(--ink);background:var(--paper)}
+.card[data-look=night]{--paper:linear-gradient(#3b2d5c,#181229);--ink:#ffeccc}
+.card[data-look=blush]{--paper:linear-gradient(#fff0f3,#ffd9e2);--ink:#6d2943}
+.card[data-look=sky]{--paper:linear-gradient(#eef7ff,#dcd9ff);--ink:#2d2c66}
+.sticker{font-size:48px}
+details{text-align:center}summary{cursor:pointer;list-style:none;font:700 30px Caveat,cursive;padding:60px 20px;border:2px solid var(--gold);border-radius:24px;background:#ffc9d618}details[open] summary{display:none}
+/* restored sparkle + animation */
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font:11px Nunito,Arial;color:#f4d58a;margin-bottom:20px}
+h1{animation:glow 4s ease-in-out infinite}.year{color:#f4d58a;animation:bob 4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 28px #e5bd67,0 0 55px #9a6d2b}}@keyframes bob{50%{translate:0 -8px}}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9b2;opacity:.4;animation:twinkle 3s infinite alternate}@keyframes twinkle{to{opacity:1;scale:1.8}}
+.scroll{display:inline-block;margin-top:10px;text-decoration:none}
+.choice,.btn,.pills button,.upload{transition:transform .2s,border-color .2s}.choice:hover{transform:translateY(-3px);border-color:var(--gold)}.choice:active,.btn:active,.pills button:active,.upload:active{transform:scale(.95)}
+.choice[aria-pressed=true] span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+#preview .card,details[open] .card{animation:pop .6s ease-out}@keyframes pop{from{opacity:0;translate:0 24px;scale:.96}}
+.float{position:fixed;bottom:-40px;font-size:26px;pointer-events:none;z-index:9;animation:rise 2.6s ease-in forwards}@keyframes rise{to{translate:0 -105vh;rotate:40deg;opacity:0}}
+.media figure:only-child{grid-column:1/-1;justify-self:center;width:min(100%,280px)}
+.pick{display:grid;gap:10px}.pick .upload{margin:0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<header class="hero wrap">
+<div class="eyebrow">A little space for everything left unsaid</div>
+<h1>Before the<br>Year Ends</h1><div class="year">2027</div>
+<p>Some words deserve a moment. Send a wish, say sorry, give thanks, or bring your favourite memories into the new year.</p>
+<a class="scroll" href="#create">↓ Create your memory card</a>
+</header>
+<main class="wrap"><section id="create">
+<h2>What would you like to say?</h2>
+<p class="sub" style="text-align:center">Choose a feeling, add your words and attach the photos or videos that make the memory yours.</p>
+<div class="grid" id="choices"></div>
+<div class="panel" id="editor">
+<div class="row"><div><label for="to">To (optional)</label><input id="to" maxlength="45" placeholder="Someone special"></div><div><label for="from">From (optional)</label><input id="from" maxlength="45" placeholder="Your name"></div></div>
+<label for="message">Your message</label><textarea id="message" maxlength="700" placeholder="Write from the heart..."></textarea>
+<div class="note"><span id="count">0</span>/700 characters</div>
+<label>Card colour</label><div class="pills" id="look"></div>
+<label>Photo style</label><div class="pills" id="layout"></div>
+<label>Your memories</label>
+<div class="pick"><label class="upload">🖼️ Choose photos and videos from gallery<input id="files" type="file" accept="image/*,video/*" multiple></label>
+<label class="upload">📷 Take a photo<input id="camera" type="file" accept="image/*" capture="environment"></label></div>
+<div id="list" class="media"></div>
+<p class="note">Up to 8 files, 15 MB in total. Large photos are shrunk automatically. Media stays on your device.</p>
+<div class="actions"><button class="btn" id="make">Preview card</button><button class="btn alt" id="clear">Start over</button></div>
+</div>
+<div class="hidden" id="preview">
+<div id="card" style="margin-top:26px"></div>
+<div class="actions"><button class="btn" id="sendImg">Send as picture</button><button class="btn alt" id="saveImg">Save picture</button></div>
+<p class="note">Works with apps that accept photos. Videos show as a placeholder in the picture, so use the full card file for them.</p>
+<div class="actions"><button class="btn alt" id="share">Send full card file</button><button class="btn alt" id="download">Download card file</button></div>
+<label>Send the words only</label><div class="pills" id="social"></div>
+<p class="note">Nothing is uploaded by this site. Anyone you send the card file to can see what is in it.</p>
+</div>
+</section></main>
+<footer>Made for the words we carry into a new year.<br>May 2027 bring kinder days and brighter beginnings.</footer>
+<div id="toast" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const P={
+wish:["✨","New Year Wish","Send hope and happiness for 2027.","A New Year Wish","May 2027 bring you peace, laughter, good health and beautiful surprises. I hope this year is gentle with you and full of reasons to smile."],
+sorry:["🥀","I’m Sorry","Offer a sincere apology.","A Note From My Heart","I’m sorry for the times my words or actions hurt you. I can’t change what happened, but I can acknowledge it and try to do better. I hope we can move forward with honesty and kindness."],
+feelings:["💌","From My Heart","Say what you haven’t said yet.","Something From My Heart","There are things I don’t always know how to say, but I want you to know that you matter to me. Thank you for being part of my story."],
+thanks:["🤍","Thank You","Appreciate someone who was there.","A Little Thank You","Thank you for being part of my year. Your kindness, time and presence meant more than you may know. I’m grateful for you."],
+memories:["📸","Our Memories","Celebrate the moments you shared.","A Year of Memories","Whatever changes with time, I’ll always be grateful for the moments we shared. Here’s to the memories we made and the ones still waiting for us."],
+begin:["🌅","New Beginning","Share a promise or a fresh start.","A Fresh Beginning","A new year is another chance to learn, grow, forgive and begin again. Here’s to taking the next step with hope."]};
+const opts={look:{night:"🌙 Midnight",blush:"🌸 Blush",sky:"☁️ Sky"},layout:{polaroid:"Polaroids",story:"Big, one by one"}};
+const pick={look:"night",layout:"polaroid"};
+let kind="wish",media=[],adding=Promise.resolve(),timer;
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const toast=t=>{$("toast").textContent=t;clearTimeout(timer);timer=setTimeout(()=>$("toast").textContent="",3500)};
+function changed(){$("preview").classList.add("hidden");$("count").textContent=$("message").value.length;try{localStorage.setItem("nyDraft",JSON.stringify({kind,...pick,to:$("to").value,from:$("from").value,message:$("message").value}))}catch(e){}}
+const mark=()=>document.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===kind));
+for(const [k,p] of Object.entries(P)){const b=el("button",{className:"choice",type:"button"},el("span",{textContent:p[0]}),el("strong",{textContent:p[1]}),el("small",{textContent:p[2]}));b.dataset.kind=k;b.onclick=()=>{const m=$("message");const own=m.value.trim()&&!Object.values(P).some(x=>x[4]===m.value);kind=k;if(own)toast("Card type changed. Your message was kept.");else m.value=p[4];mark();changed();$("editor").scrollIntoView({block:"start"})};$("choices").append(b)}
+["to","from","message"].forEach(id=>$(id).oninput=changed);
+const view=m=>m.type.startsWith("video/")?el("video",{src:m.src,controls:true,playsInline:true}):el("img",{src:m.src,alt:m.caption||m.name});
+const pills=()=>{for(const g in opts)$(g).replaceChildren(...Object.entries(opts[g]).map(([v,t])=>{const b=el("button",{type:"button",textContent:t,ariaPressed:String(pick[g]===v)});b.onclick=()=>{pick[g]=v;pills();changed()};return b}))};
+function list(){$("list").replaceChildren(...media.map((m,i)=>{const cap=el("input",{value:m.caption||"",maxLength:40,placeholder:"Add a caption…",ariaLabel:"Caption for "+m.name});cap.oninput=()=>{m.caption=cap.value;changed()};
+const tool=(text,label,fn,off)=>{const x=el("button",{type:"button",textContent:text,ariaLabel:label,disabled:off});x.onclick=()=>{fn();list();changed()};return x};
+const move=j=>()=>{[media[i],media[j]]=[media[j],media[i]]};
+return el("figure",{},view(m),cap,el("div",{className:"tools"},tool("←","Move earlier",move(i-1),i===0),tool("→","Move later",move(i+1),i===media.length-1),tool("✕","Remove",()=>{URL.revokeObjectURL(m.src);media.splice(i,1)})))}))}
+async function shrink(file){if(!file.type.startsWith("image/")||file.type==="image/gif")return file;try{const img=await createImageBitmap(file),s=Math.min(1,1600/Math.max(img.width,img.height)),c=el("canvas",{width:Math.round(img.width*s),height:Math.round(img.height*s)}),g=c.getContext("2d");g.fillStyle="#050811";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);img.close();const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return blob&&(blob.size<file.size||!/jpeg|png|webp/.test(file.type))?new File([blob],file.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):file}catch(e){return file}}
+$("files").onchange=$("camera").onchange=e=>{const files=[...e.target.files];e.target.value="";adding=adding.then(async()=>{let skipped=0;for(const original of files){if(!/^(image|video)\//.test(original.type))continue;const file=await shrink(original),total=media.reduce((n,m)=>n+m.file.size,0);if(media.length>=8||total+file.size>15*1024*1024){skipped++;continue}media.push({file,name:file.name,type:file.type,src:URL.createObjectURL(file)})}list();changed();if(skipped)toast(skipped+" file(s) not added. Limit is 8 files and 15 MB.")}).catch(()=>toast("Could not add those files."))};
+function card(items){const to=$("to").value.trim(),from=$("from").value.trim();const c=el("div",{className:"card"},el("div",{className:"sticker",textContent:P[kind][0]}),el("h3",{textContent:P[kind][3]}),el("div",{textContent:to?"Dear "+to+",":""}),el("div",{className:"msg",textContent:$("message").value.trim()}),el("div",{className:"media "+(pick.layout==="story"?"story":"")},...items.map(m=>el("figure",{},view(m),el("figcaption",{textContent:m.caption||""})))),el("div",{textContent:from?"With love, "+from+" ♡":""}));c.dataset.look=pick.look;return c}
+async function ready(){await adding;if($("message").value.trim())return true;toast("Write a message first.");$("message").focus();return false}
+$("make").onclick=async()=>{if(!await ready())return;$("card").replaceChildren(card(media));pic=null;$("sendImg").disabled=$("saveImg").disabled=true;$("preview").classList.remove("hidden");$("preview").scrollIntoView();try{pic=await picture();$("sendImg").disabled=$("saveImg").disabled=false}catch(e){toast("Could not make the picture. You can still send the card file.")}};
+let pic=null;
+async function picture(){await document.fonts.ready;
+const look={night:["#3b2d5c","#181229","#ffeccc"],blush:["#fff0f3","#ffd9e2","#6d2943"],sky:["#eef7ff","#dcd9ff","#2d2c66"]}[pick.look],W=1080,c=el("canvas",{width:W,height:10}),g=c.getContext("2d");
+const wrap=(text,font,max)=>{g.font=font;const out=[];for(const para of text.split("\n")){let line="";for(const word of para.split(" ")){const t=line?line+" "+word:word;if(g.measureText(t).width<=max){line=t;continue}if(line)out.push(line);line="";for(const ch of word){if(g.measureText(line+ch).width>max){out.push(line);line=""}line+=ch}}out.push(line)}return out};
+const title=wrap(P[kind][3],"700 90px Caveat,cursive",920),msg=wrap($("message").value.trim(),"40px Nunito,Arial",900),to=$("to").value.trim(),from=$("from").value.trim();
+const cols=pick.layout==="story"||media.length<2?1:2,pw=cols===1?680:440,ph=pw+80,rows=Math.ceil(media.length/cols);
+c.height=290+title.length*100+(to?70:0)+msg.length*62+40+rows*(ph+40)+(from?80:0)+80;
+const bg=g.createLinearGradient(0,0,0,c.height);bg.addColorStop(0,look[0]);bg.addColorStop(1,look[1]);g.fillStyle=bg;g.fillRect(0,0,W,c.height);
+g.strokeStyle=g.fillStyle=look[2];g.lineWidth=5;g.strokeRect(30,30,W-60,c.height-60);g.textAlign="center";
+let y=170;const write=(t,font,step)=>{g.font=font;g.fillStyle=look[2];g.fillText(t,W/2,y);y+=step};
+write(P[kind][0],"90px sans-serif",120);title.forEach(t=>write(t,"700 90px Caveat,cursive",100));if(to)write("Dear "+to+",","40px Nunito,Arial",70);msg.forEach(t=>write(t,"40px Nunito,Arial",62));y+=20;
+for(let i=0;i<media.length;i++){const m=media[i],col=i%cols,x=cols===1||(col===0&&i===media.length-1)?(W-pw)/2:80+col*(pw+40),top=y+Math.floor(i/cols)*(ph+40),s=pw-36;
+g.fillStyle="#fffaf4";g.fillRect(x,top,pw,ph);let img=null;if(m.type.startsWith("image/"))try{img=await createImageBitmap(m.file)}catch(e){}
+if(img){const k=Math.min(img.width,img.height);g.drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,x+18,top+18,s,s);img.close()}else{g.fillStyle="#2b1c33";g.fillRect(x+18,top+18,s,s);g.fillStyle="#fff";g.font="60px sans-serif";g.fillText(m.type.startsWith("video/")?"▶ Video":"Photo",x+pw/2,top+pw/2)}
+g.fillStyle="#4a3450";g.font="700 36px Caveat,cursive";g.fillText(m.caption||"",x+pw/2,top+ph-24,s)}
+y+=rows*(ph+40)+30;if(from)write("With love, "+from+" ♡","40px Nunito,Arial",0);
+const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));if(!blob)throw new Error("no image");return new File([blob],"new-year-card.jpg",{type:"image/jpeg"})}
+$("saveImg").onclick=()=>{if(pic)save(pic)};
+$("sendImg").onclick=async()=>{if(!pic)return;try{if(!navigator.canShare||!navigator.canShare({files:[pic]}))throw new Error("unsupported");await navigator.share({files:[pic]})}catc
